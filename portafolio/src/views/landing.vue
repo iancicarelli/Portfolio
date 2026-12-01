@@ -1,6 +1,6 @@
 <script setup>
-import GifSlot from '../components/GifSlot.vue'
-import { gifs } from '../data/gifs.js'
+import MediaSlot from '../components/MediaSlot.vue'
+import { media } from '../data/media.js'
 
 const icons = {
   linkedin:
@@ -99,28 +99,28 @@ const projects = [
     github: 'https://github.com/iancicarelli/Playlab-Integrado',
     demo: 'https://playlab-integrado.onrender.com/',
     tags: ['Accesibilidad', 'Reconocimiento de voz', 'Gestos', 'Inclusivo', 'Python'],
-    gif: gifs.project1,
+    media: media.project1,
   },
   {
     title: 'Gestor de Archivos',
     desc: 'Aplicación de escritorio para organizar, administrar y acceder a archivos de forma eficiente, con interfaz gráfica construida en Python.',
     github: 'https://github.com/iancicarelli/Gestor-de-archivos',
-    tags: ['Archivos', 'Organizacion', 'Gestion', 'Productividad', 'Utilidad'],
-    gif: gifs.project2,
+    tags: ['Archivos', 'Organización', 'Gestión', 'Productividad', 'Utilidad'],
+    media: media.project2,
   },
   {
     title: 'Juego JS',
     desc: 'Juego web interactivo construido con JavaScript puro. Proyecto enfocado en lógica de juego, manipulación del DOM y manejo de eventos en el frontend.',
     github: 'https://github.com/iancicarelli/Juegojs',
     tags: ['JavaScript', 'Web', 'Juego', 'Interactivo', 'Frontend'],
-    gif: gifs.project3,
+    media: media.project3,
   },
   {
     title: 'CinemaScope',
     desc: 'Explorador y catálogo de películas con buscador integrado, construido como aplicación web con enfoque en la experiencia de usuario y consumo de APIs.',
     github: 'https://github.com/iancicarelli/CinemaScope',
-    tags: ['Peliculas', 'Catalogo', 'Web', 'Buscador', 'UI'],
-    gif: gifs.project4,
+    tags: ['Películas', 'Catalogo', 'Web', 'Buscador', 'UI'],
+    media: media.project4,
   },
 ]
 
@@ -188,7 +188,7 @@ const pad = (n) => String(n + 1).padStart(2, '0')
       </div>
 
       <aside class="hero-side">
-        <GifSlot :src="gifs.hero" label="Hero // Akira" code="CH-01 // NEO-TOKYO" ratio="4 / 5" />
+        <MediaSlot v-bind="media.hero" label="Hero // Akira" code="CH-01 // NEO-TOKYO" ratio="4 / 5" />
         <dl class="syslog">
           <div class="syslog-head"><span>SYSTEM LOG</span><span>v2026</span></div>
           <div><dt>Operador</dt><dd>Ian Cicarelli Chiffelle</dd></div>
@@ -248,13 +248,13 @@ const pad = (n) => String(n + 1).padStart(2, '0')
               </article>
             </div>
           </div>
-          <GifSlot class="about-gif" :src="gifs.about" label="About // Ghost in the Shell" code="CH-02 // SECTION 9" ratio="1 / 1" />
+          <MediaSlot class="about-photo" type="photo" v-bind="media.photo" label="Ian Cicarelli Chiffelle" code="CH-02 // OPERADOR" ratio="1 / 1" />
         </div>
       </section>
 
-      <!-- ===== BANNER GIF ===== -->
+      <!-- ===== BANNER (VIDEO AMBIENTE) ===== -->
       <div class="banner">
-        <GifSlot :src="gifs.banner" label="Banner // Blade Runner" code="CH-03 // LOS ANGELES 2019" ratio="21 / 7" />
+        <MediaSlot v-bind="media.banner" label="Banner // Blade Runner" code="CH-03 // LOS ANGELES 2019" ratio="21 / 6" />
         <p class="banner-caption">"All those moments will be lost in time..." <span>— ログ記録</span></p>
       </div>
 
@@ -265,24 +265,21 @@ const pad = (n) => String(n + 1).padStart(2, '0')
           <h2>Experiencia <small>経歴</small></h2>
           <p>Prácticas y proyectos profesionales enfocados en desarrollo y diseño de soluciones.</p>
         </div>
-        <div class="exp-layout">
-          <div class="timeline">
-            <article v-for="(job, i) in jobs" :key="job.company" class="job">
-              <div class="job-index">{{ pad(i) }}</div>
-              <div class="job-body">
-                <div class="job-header">
-                  <h3>{{ job.company }}</h3>
-                  <span class="date">{{ job.date }}</span>
-                </div>
-                <span class="role">{{ job.role }}</span>
-                <ul>
-                  <li v-for="it in job.items" :key="it">{{ it }}</li>
-                  <li class="tech"><strong>Tecnologías utilizadas:</strong> {{ job.tech }}</li>
-                </ul>
+        <div class="timeline">
+          <article v-for="(job, i) in jobs" :key="job.company" class="job">
+            <div class="job-index">{{ pad(i) }}</div>
+            <div class="job-body">
+              <div class="job-header">
+                <h3>{{ job.company }}</h3>
+                <span class="date">{{ job.date }}</span>
               </div>
-            </article>
-          </div>
-          <GifSlot class="exp-gif" :src="gifs.experience" label="Exp // Evangelion" code="CH-04 // NERV" ratio="3 / 4" />
+              <span class="role">{{ job.role }}</span>
+              <ul>
+                <li v-for="it in job.items" :key="it">{{ it }}</li>
+                <li class="tech"><strong>Tecnologías utilizadas:</strong> {{ job.tech }}</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -313,11 +310,11 @@ const pad = (n) => String(n + 1).padStart(2, '0')
             <span class="idx">04</span>
             <h2>Proyectos <small>作品</small></h2>
           </div>
-          <p>Selección de trabajos. Este bloque se muestra al hacer click en “Proyectos”.</p>
+          <p>Selección de trabajos.</p>
         </div>
         <div class="projects-grid">
           <article v-for="(p, i) in projects" :key="p.title" class="project-card">
-            <GifSlot :src="p.gif" :label="'Proyecto // ' + p.title" :code="'FILE-' + pad(i)" ratio="16 / 10" />
+            <MediaSlot v-bind="p.media" :label="'Proyecto // ' + p.title" :code="'FILE-' + pad(i)" ratio="16 / 10" />
             <div class="project-body">
               <h3><span>{{ pad(i) }} /</span> {{ p.title }}</h3>
               <p>{{ p.desc }}</p>
@@ -338,14 +335,14 @@ const pad = (n) => String(n + 1).padStart(2, '0')
           </article>
         </div>
         <p class="projects-more">
-          Para mas proyectos revisar en
+          Para más proyectos revisar en
           <a href="https://github.com/iancicarelli" target="_blank" rel="noreferrer">github.com/iancicarelli</a>
         </p>
       </section>
 
-      <!-- ===== CONTACTO (GIF FULL-BLEED) ===== -->
+      <!-- ===== CONTACTO (VIDEO FULL-BLEED) ===== -->
       <section class="contact">
-        <GifSlot class="contact-bg" :src="gifs.contact" label="Contacto // Cowboy Bebop" code="CH-05 // BEBOP" ratio="auto" />
+        <MediaSlot class="contact-bg" v-bind="media.contact" :rate="0.6" label="Contacto // Cowboy Bebop" code="CH-04 // BEBOP" ratio="auto" />
         <div class="contact-inner">
           <p class="eyebrow">// See you space cowboy...</p>
           <h2>¿Trabajamos<br />juntos?</h2>

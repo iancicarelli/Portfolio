@@ -1,20 +1,80 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps({
+  // 'video' (loop mudo que solo corre en pantalla) | 'photo' (imagen con duotono)
+  type: { type: String, default: 'video' },
   src: { type: String, default: '' },
-  label: { type: String, default: 'GIF' },
+  poster: { type: String, default: '' },
+  label: { type: String, default: 'VIDEO' },
   code: { type: String, default: 'CH-00' },
   ratio: { type: String, default: '16 / 9' },
+  rate: { type: Number, default: 1 },
 })
 
 const failed = ref(false)
+const root = ref(null)
+const video = ref(null)
 watch(() => props.src, () => (failed.value = false))
+
+let observer = null
+let motionQuery = null
+let visible = false
+
+function sync() {
+  const v = video.value
+  if (!v) return
+  if (visible && !motionQuery?.matches) {
+    v.defaultPlaybackRate = props.rate
+    v.playbackRate = props.rate
+    v.play().catch(() => {})
+  } else {
+    v.pause()
+  }
+}
+
+onMounted(() => {
+  if (props.type !== 'video') return
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  motionQuery.addEventListener('change', sync)
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    },
+    { threshold: 0.25 },
+  )
+  observer.observe(root.value)
+})
+
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  motionQuery?.removeEventListener('change', sync)
+})
 </script>
 
 <template>
-  <figure class="gif-slot" :style="{ aspectRatio: ratio }">
-    <img v-if="src && !failed" :src="src" :alt="label" loading="lazy" @error="failed = true" />
+  <figure ref="root" class="media-slot" :class="['is-' + type, { 'has-media': src && !failed }]" :style="{ aspectRatio: ratio }">
+    <template v-if="src && !failed">
+      <video
+        v-if="type === 'video'"
+        ref="video"
+        :src="src"
+        :poster="poster || null"
+        :preload="poster ? 'none' : 'metadata'"
+        muted
+        loop
+        playsinline
+        disablepictureinpicture
+        aria-hidden="true"
+        @error="failed = true"
+        @loadedmetadata="sync"
+      ></video>
+      <template v-else>
+        <img :src="src" :alt="label" loading="lazy" @error="failed = true" />
+        <span class="tone" aria-hidden="true"></span>
+      </template>
+    </template>
     <div v-else class="placeholder" aria-hidden="true">
       <div class="static"></div>
       <span class="ph-title">NO SIGNAL</span>
@@ -22,32 +82,55 @@ watch(() => props.src, () => (failed.value = false))
     </div>
     <figcaption>
       <span>{{ code }}</span>
-      <span class="rec">● REC</span>
+      <span v-if="type === 'video'" class="rec">● REC</span>
+      <span v-else class="id">ID // OK</span>
     </figcaption>
     <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
   </figure>
 </template>
 
 <style scoped>
-.gif-slot {
+.media-slot {
   position: relative;
   margin: 0;
   width: 100%;
   overflow: hidden;
-  background: #0b0b12;
+  background: var(--bg-2);
   border: 1px solid var(--line);
   isolation: isolate;
 }
 
-.gif-slot img {
+.media-slot video,
+.media-slot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.media-slot video {
   filter: saturate(1.15) contrast(1.05);
 }
 
-.gif-slot::after {
+/* Duotono: blancos -> lavanda, negros -> violeta profundo */
+.is-photo.has-media {
+  background: var(--lavender);
+}
+
+.is-photo img {
+  filter: grayscale(1) contrast(1.15) brightness(1.05);
+  mix-blend-mode: multiply;
+}
+
+.tone {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #2b1f55, #10303a);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.media-slot::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -87,6 +170,8 @@ watch(() => props.src, () => (failed.value = false))
 
 .ph-title {
   font-family: var(--display);
+  font-weight: 800;
+  font-variant-numeric: lining-nums;
   font-size: clamp(1.4rem, 3vw, 2.4rem);
   letter-spacing: 0.12em;
   color: var(--red);
@@ -118,6 +203,8 @@ figcaption {
   color: var(--red);
   animation: blink 1.2s steps(2) infinite;
 }
+
+.id { color: var(--green); }
 
 @keyframes blink {
   50% { opacity: 0; }
