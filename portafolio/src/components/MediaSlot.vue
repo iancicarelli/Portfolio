@@ -3,8 +3,10 @@ import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps({
   // 'video' (loop mudo que solo corre en pantalla) | 'photo' (imagen con duotono)
+  // | 'slides' (varias imágenes que se alternan solas)
   type: { type: String, default: 'video' },
   src: { type: String, default: '' },
+  slides: { type: Array, default: () => [] }, // [{ src, alt }]
   poster: { type: String, default: '' },
   label: { type: String, default: 'VIDEO' },
   code: { type: String, default: 'CH-00' },
@@ -17,11 +19,34 @@ const root = ref(null)
 const video = ref(null)
 watch(() => props.src, () => (failed.value = false))
 
+const current = ref(0)
+const SLIDE_MS = 3500
+let timer = null
+let hovered = false
+
 let observer = null
 let motionQuery = null
 let visible = false
 
+// Avanza solo en pantalla, sin el puntero o el foco encima y sin movimiento reducido
+function syncSlides() {
+  clearInterval(timer)
+  if (!visible || hovered || motionQuery?.matches || props.slides.length < 2) return
+  timer = setInterval(() => (current.value = (current.value + 1) % props.slides.length), SLIDE_MS)
+}
+
+function hold(value) {
+  hovered = value
+  if (props.type === 'slides') syncSlides()
+}
+
+function goTo(i) {
+  current.value = i
+  syncSlides()
+}
+
 function sync() {
+  if (props.type === 'slides') return syncSlides()
   const v = video.value
   if (!v) return
   if (visible && !motionQuery?.matches) {
@@ -34,7 +59,7 @@ function sync() {
 }
 
 onMounted(() => {
-  if (props.type !== 'video') return
+  if (props.type === 'photo') return
   motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
   motionQuery.addEventListener('change', sync)
   observer = new IntersectionObserver(
@@ -48,14 +73,36 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  clearInterval(timer)
   observer?.disconnect()
   motionQuery?.removeEventListener('change', sync)
 })
 </script>
 
 <template>
-  <figure ref="root" class="media-slot" :class="['is-' + type, { 'has-media': src && !failed }]" :style="{ aspectRatio: ratio }">
-    <template v-if="src && !failed">
+  <figure
+    ref="root"
+    class="media-slot"
+    :class="['is-' + type, { 'has-media': src && !failed }]"
+    :style="{ aspectRatio: ratio }"
+    @mouseenter="hold(true)"
+    @mouseleave="hold(false)"
+    @focusin="hold(true)"
+    @focusout="hold(false)"
+  >
+    <template v-if="type === 'slides'">
+      <img
+        v-for="(s, i) in slides"
+        :key="s.src"
+        class="slide"
+        :class="{ active: i === current }"
+        :src="s.src"
+        :alt="s.alt"
+        :aria-hidden="i !== current"
+        loading="lazy"
+      />
+    </template>
+    <template v-else-if="src && !failed">
       <video
         v-if="type === 'video'"
         ref="video"
@@ -83,6 +130,17 @@ onBeforeUnmount(() => {
     <figcaption>
       <span>{{ code }}</span>
       <span v-if="type === 'video'" class="rec">● REC</span>
+      <span v-else-if="type === 'slides'" class="dots">
+        <button
+          v-for="(s, i) in slides"
+          :key="s.src"
+          type="button"
+          :class="{ active: i === current }"
+          :aria-label="`Ver imagen ${i + 1} de ${slides.length}: ${s.alt}`"
+          :aria-current="i === current"
+          @click="goTo(i)"
+        ></button>
+      </span>
       <span v-else class="id">ID // OK</span>
     </figcaption>
     <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
@@ -110,6 +168,39 @@ onBeforeUnmount(() => {
 
 .media-slot video {
   filter: saturate(1.15) contrast(1.05);
+}
+
+.media-slot .slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.media-slot .slide.active { opacity: 1; }
+
+.dots { display: flex; }
+
+/* Área de toque de 24px; lo visible es la barra */
+.dots button {
+  width: 24px;
+  height: 24px;
+  margin: -6px 0;
+  padding: 10px 3px;
+  border: 0;
+  background: var(--ink) content-box;
+  opacity: 0.45;
+  cursor: pointer;
+}
+
+.dots button.active {
+  background-color: var(--cyan);
+  opacity: 1;
+}
+
+.dots button:focus-visible {
+  outline: 2px solid var(--cyan);
+  opacity: 1;
 }
 
 /* Duotono: blancos -> lavanda, negros -> violeta profundo */
@@ -224,5 +315,6 @@ figcaption {
 
 @media (prefers-reduced-motion: reduce) {
   .static, .rec { animation: none; }
+  .media-slot .slide { transition: none; }
 }
 </style>

@@ -97,7 +97,7 @@ const projects = [
     title: 'Play Lab Integrado',
     desc: 'Portal de juegos inclusivo y accesible fundamentado en reconocimiento de voz y gestos para eliminar barreras de accesibilidad, permitiendo a personas con y sin discapacidades físicas disfrutar de entretenimiento digital interactivo.',
     github: 'https://github.com/iancicarelli/Playlab-Integrado',
-    demo: 'https://playlab-integrado.onrender.com/',
+    demo: 'https://playlab.testarossa.cl',
     tags: ['Accesibilidad', 'Reconocimiento de voz', 'Gestos', 'Inclusivo', 'Python'],
     media: media.project1,
   },

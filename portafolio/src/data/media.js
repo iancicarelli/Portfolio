@@ -15,7 +15,18 @@ export const media = {
   photo: { src: '/media/ian.jpg' },
 
   // Demos de proyectos (16/10)
-  project1: { src: '/media/project1.mp4', poster: '/media/project1.jpg' },
+  // Playlab: capturas del repo que se alternan solas
+  project1: {
+    type: 'slides',
+    slides: [
+      { src: '/media/playlab/portada.webp', alt: 'Portada de Playlab, una sala con cuatro máquinas de arcade' },
+      { src: '/media/playlab/dino-rush.webp', alt: 'Dino Rush' },
+      { src: '/media/playlab/snake-eater.webp', alt: 'Snake Eater' },
+      { src: '/media/playlab/ufo-evader.webp', alt: 'UFO Evader' },
+      { src: '/media/playlab/simon-gesture.webp', alt: 'Simon Gesture' },
+      { src: '/media/playlab/controles.webp', alt: 'Elección entre teclado, voz y gestos' },
+    ],
+  },
   project2: { src: '/media/project2.mp4', poster: '/media/project2.jpg' },
   project3: { src: '/media/project3.mp4', poster: '/media/project3.jpg' },
   project4: { src: '/media/project4.mp4', poster: '/media/project4.jpg' },
