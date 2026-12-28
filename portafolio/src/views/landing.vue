@@ -76,6 +76,7 @@ const techs = [
   { name: 'Python', img: devicon('python') },
   { name: 'JavaScript', img: devicon('javascript') },
   { name: 'Java', img: devicon('java') },
+  { name: 'Rust', img: '/media/tech/rust.svg' }, // copia en color: el original de devicon es negro
   { name: 'Vue.js', img: devicon('vuejs') },
   { name: 'React', img: devicon('react') },
   { name: 'Angular', img: devicon('angular') },
@@ -98,14 +99,15 @@ const projects = [
     desc: 'Portal de juegos inclusivo y accesible fundamentado en reconocimiento de voz y gestos para eliminar barreras de accesibilidad, permitiendo a personas con y sin discapacidades físicas disfrutar de entretenimiento digital interactivo.',
     github: 'https://github.com/iancicarelli/Playlab-Integrado',
     demo: 'https://playlab.testarossa.cl',
-    tags: ['Accesibilidad', 'Reconocimiento de voz', 'Gestos', 'Inclusivo', 'Python'],
+    tags: ['Accesibilidad', 'Reconocimiento de voz', 'Gestos', 'Inclusivo', 'Vue', 'Phaser', 'Spring Boot'],
     media: media.project1,
   },
   {
-    title: 'Gestor de Archivos',
-    desc: 'Aplicación de escritorio para organizar, administrar y acceder a archivos de forma eficiente, con interfaz gráfica construida en Python.',
-    github: 'https://github.com/iancicarelli/Gestor-de-archivos',
-    tags: ['Archivos', 'Organización', 'Gestión', 'Productividad', 'Utilidad'],
+    title: 'Venator',
+    desc: 'Portal de clientes de una tienda ficticia, creado para explorar el funcionamiento de Rust en un producto completo: tanto la interfaz web como el servidor están escritos en este lenguaje. Permite seguir pedidos, revisar boletas y cambiar de plan, con una demo de un clic y datos ficticios.',
+    github: 'https://github.com/iancicarelli/Venator_class',
+    demo: 'https://venator.testarossa.cl',
+    tags: ['Rust', 'Leptos', 'WebAssembly', 'axum', 'PostgreSQL', 'Docker'],
     media: media.project2,
   },
   {

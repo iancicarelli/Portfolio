@@ -27,7 +27,19 @@ export const media = {
       { src: '/media/playlab/controles.webp', alt: 'Elección entre teclado, voz y gestos' },
     ],
   },
-  project2: { src: '/media/project2.mp4', poster: '/media/project2.jpg' },
+  // Venator: capturas del repo que se alternan solas
+  project2: {
+    type: 'slides',
+    slides: [
+      { src: '/media/venator/inicio.webp', alt: 'Inicio de Venator, con el pedido en camino y el resumen de la cuenta' },
+      { src: '/media/venator/pedido.webp', alt: 'Detalle de un pedido y seguimiento del envío' },
+      { src: '/media/venator/suscripcion.webp', alt: 'Comparación de los planes Gratis, Premium y Ultra' },
+      { src: '/media/venator/facturacion.webp', alt: 'Lista de boletas con su estado' },
+      { src: '/media/venator/cuenta.webp', alt: 'Datos personales y direcciones' },
+      { src: '/media/venator/movil.webp', alt: 'Inicio, pedido y suscripción en el teléfono' },
+      { src: '/media/venator/acceso.webp', alt: 'Entrada a la demo con tres perfiles de ejemplo' },
+    ],
+  },
   project3: { src: '/media/project3.mp4', poster: '/media/project3.jpg' },
   project4: { src: '/media/project4.mp4', poster: '/media/project4.jpg' },
 }
