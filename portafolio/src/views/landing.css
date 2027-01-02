@@ -489,12 +489,12 @@ svg { fill: currentColor; }
 /* ============ SOBRE MÍ ============ */
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
   align-items: start;
 }
 
-.about-photo { position: sticky; top: 80px; }
+.about-wall { position: sticky; top: 80px; }
 
 .lead {
   margin: 0 0 32px;
@@ -823,25 +823,44 @@ svg { fill: currentColor; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 18, 28, 0.55), rgba(18, 18, 28, 0.85));
+  background: linear-gradient(180deg, rgba(18, 18, 28, 0.4), rgba(18, 18, 28, 0.75));
   pointer-events: none;
 }
 
 .contact-inner {
   position: relative;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 4vw, 64px);
+  width: 100%;
   box-sizing: border-box;
   z-index: 4;
-  padding: 48px var(--gutter);
-  text-align: center;
+  padding: 64px var(--gutter);
 }
+
+/* Stickers */
+.stickers {
+  --size: clamp(140px, 15vw, 210px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sticker-hire { --fill: var(--green); --rot: 8deg; }
+.sticker-linkedin { --fill: var(--cyan); --rot: -10deg; }
+.sticker-github { --fill: var(--lavender); --rot: 12deg; }
 
 .contact h2 {
   margin: 0 0 32px;
   font-family: var(--display);
   font-weight: 800;
   font-variant-numeric: lining-nums;
-  font-size: clamp(2.1rem, 10vw, 8rem);
+  font-size: clamp(2.1rem, 6.3vw, 7rem);
   line-height: 1.05;
   text-transform: uppercase;
   text-shadow: 4px 4px 0 var(--red);
@@ -926,7 +945,10 @@ svg { fill: currentColor; }
 
 @media (max-width: 800px) {
   .about-layout { grid-template-columns: 1fr; }
-  .about-photo { position: relative; top: auto; max-width: 420px; }
+  .about-wall { position: relative; top: auto; max-width: 420px; margin: 0 auto; }
+  .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .contact h2 { font-size: clamp(2.1rem, 10vw, 5rem); }
+  .stickers { --size: 140px; }
   .projects-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }

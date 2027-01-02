@@ -1,4 +1,5 @@
-// Medios del portafolio. Deja los archivos en `public/media/` con estos nombres
+// Medios del portafolio. Los clips de ambiente están en `public/Banners/` y el
+// resto en `public/media/`
 // (o cambia la ruta / usa una URL externa). Si un archivo no existe se
 // muestra un placeholder "NO SIGNAL" automáticamente.
 //
@@ -7,12 +8,20 @@
 // Posters: primer frame en .jpg/.webp; se muestran mientras el video no corre.
 export const media = {
   // Ambiente
-  hero: { src: '/media/hero.mp4', poster: '/media/hero.jpg' }, //       Vertical 4/5 — ej. Akira, moto de Kaneda
-  banner: { src: '/media/banner.mp4', poster: '/media/banner.jpg' }, // Franja 21/6 — ej. Blade Runner, ciudad
-  contact: { src: '/media/contact.mp4', poster: '/media/contact.jpg' }, // Fondo completo — ej. Cowboy Bebop
+  hero: { src: '/Banners/MrPB.mp4' },
+  banner: { src: '/Banners/Blade1.mp4' },
+  contact: { src: '/Banners/Akira.mp4' },
 
-  // Foto (Sobre mí, 1/1) — se le aplica duotono + scanlines
-  photo: { src: '/media/ian.jpg' },
+  // Óvalo de "Sobre mí": clips que se desplazan en filas.
+  // city, eva y penpen son los .gif convertidos a .mp4 (pesan mucho menos)
+  about: [
+    '/Banners/eva.mp4',
+    '/Banners/Ms2.mp4',
+    '/Banners/city.mp4',
+    '/Banners/Ms.mp4',
+    '/Banners/penpen.mp4',
+    '/Banners/Ms3.mp4',
+  ],
 
   // Demos de proyectos (16/10)
   // Playlab: capturas del repo que se alternan solas

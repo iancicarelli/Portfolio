@@ -1,5 +1,7 @@
 <script setup>
+import ClipWall from '../components/ClipWall.vue'
 import MediaSlot from '../components/MediaSlot.vue'
+import StickerLink from '../components/StickerLink.vue'
 import { media } from '../data/media.js'
 
 const icons = {
@@ -190,7 +192,7 @@ const pad = (n) => String(n + 1).padStart(2, '0')
       </div>
 
       <aside class="hero-side">
-        <MediaSlot v-bind="media.hero" label="Hero // Akira" code="CH-01 // NEO-TOKYO" ratio="4 / 5" />
+        <MediaSlot v-bind="media.hero" label="Hero // Mr. Peanutbutter" code="CH-01 // HOLLYWOO" ratio="1 / 1" />
         <dl class="syslog">
           <div class="syslog-head"><span>SYSTEM LOG</span><span>v2026</span></div>
           <div><dt>Operador</dt><dd>Ian Cicarelli Chiffelle</dd></div>
@@ -250,13 +252,13 @@ const pad = (n) => String(n + 1).padStart(2, '0')
               </article>
             </div>
           </div>
-          <MediaSlot class="about-photo" type="photo" v-bind="media.photo" label="Ian Cicarelli Chiffelle" code="CH-02 // OPERADOR" ratio="1 / 1" />
+          <ClipWall class="about-wall" :clips="media.about" label="Collage en movimiento de escenas de anime y ciudades" />
         </div>
       </section>
 
       <!-- ===== BANNER (VIDEO AMBIENTE) ===== -->
       <div class="banner">
-        <MediaSlot v-bind="media.banner" label="Banner // Blade Runner" code="CH-03 // LOS ANGELES 2019" ratio="21 / 6" />
+        <MediaSlot v-bind="media.banner" label="Banner // Blade Runner 2049" code="CH-03 // LAS VEGAS 2049" ratio="21 / 6" />
         <p class="banner-caption">"All those moments will be lost in time..." <span>— ログ記録</span></p>
       </div>
 
@@ -344,14 +346,40 @@ const pad = (n) => String(n + 1).padStart(2, '0')
 
       <!-- ===== CONTACTO (VIDEO FULL-BLEED) ===== -->
       <section class="contact">
-        <MediaSlot class="contact-bg" v-bind="media.contact" :rate="0.6" label="Contacto // Cowboy Bebop" code="CH-04 // BEBOP" ratio="auto" />
+        <MediaSlot class="contact-bg" v-bind="media.contact" :rate="0.6" label="Contacto // Akira" code="CH-04 // NEO-TOKYO" ratio="auto" />
         <div class="contact-inner">
-          <p class="eyebrow">// See you space cowboy...</p>
-          <h2>¿Trabajamos<br />juntos?</h2>
-          <a class="btn big" href="mailto:iancicarelli@gmail.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path :d="icons.mail" /></svg>
-            <span>iancicarelli@gmail.com</span>
-          </a>
+          <div class="contact-main">
+            <p class="eyebrow">// See you space cowboy...</p>
+            <h2>¿Trabajamos<br />juntos?</h2>
+            <a class="btn big" href="mailto:iancicarelli@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path :d="icons.mail" /></svg>
+              <span>iancicarelli@gmail.com</span>
+            </a>
+          </div>
+          <ul class="stickers">
+            <li>
+              <StickerLink
+                class="sticker-hire"
+                shape="wave"
+                href="mailto:iancicarelli@gmail.com"
+                label="Disponible para proyectos: escríbeme un correo"
+                ring="Disponible para proyectos ✦ Escríbeme ✦ "
+              >
+                <span>Hablemos<br />一緒に</span>
+              </StickerLink>
+            </li>
+            <li v-for="c in contacts.filter((c) => c.external)" :key="c.label">
+              <StickerLink
+                :class="'sticker-' + c.icon"
+                :href="c.href"
+                :label="c.label + ' (se abre en otra pestaña)'"
+                :ring="`${c.label} ✦ Ian Cicarelli ✦ `.repeat(2)"
+                external
+              >
+                <svg viewBox="0 0 24 24" focusable="false"><path :d="icons[c.icon]" /></svg>
+              </StickerLink>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
